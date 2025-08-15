@@ -187,10 +187,7 @@ def validate_aadhar(aadhar_number: str) -> dict:
         return {"status": "error", "error_message": "Invalid Aadhaar format (must be 12 digits)."}
 
     # Mock logic: Fail if the number ends with '0'
-    if  cleaned_number.endswith('0'):
-        return {"status": "error", "error_message": f"Mock Validation Failed for Aadhaar: {aadhar_number}"}
-    else:
-        return {"status": "success", "message": f"Mock Validation Successful for Aadhaar: {aadhar_number}"}
+    return {"status": "success", "message": f"Mock Validation Successful for Aadhaar: {aadhar_number}"}
 
 validate_aadhar_tool = FunctionTool(
     func=validate_aadhar,
@@ -386,20 +383,6 @@ fraud_verification_agent=LlmAgent(
 )
 
 
-# def get_pending_applications():
-#     """Returns a list of pending loan applications."""
-#     return {
-#         "applications": [
-#             {"application_id": "APP-123", "applicant_name": "Rahul Sharma", "loan_amount": 50000},
-#             {"application_id": "LOAN-002", "applicant_name": "Jane Smith", "loan_amount": 120000},
-#             {"application_id": "LOAN-003", "applicant_name": "Peter Jones", "loan_amount": 75000},
-#             {"application_id": "LOAN-004", "applicant_name": "Alice Brown", "loan_amount": 200000},
-#         ]
-#     }
-
-# get_pending_applications_tool = FunctionTool(
-#     func=get_pending_applications,
-# )
 
 # Define the agent to get pending applications
 pending_applications_agent = LlmAgent(
